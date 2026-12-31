@@ -706,6 +706,7 @@ docker run --rm --privileged \
             -DBUILD_TESTING=OFF \
             -DENABLE_UHD=OFF \
             -DENABLE_ZEROMQ=OFF \
+            -DENABLE_SOAPYSDR=OFF \
             -DENABLE_FFTW=OFF \
             -DENABLE_MKL=OFF \
             -DENABLE_FFTZ=OFF \

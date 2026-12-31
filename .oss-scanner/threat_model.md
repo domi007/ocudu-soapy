@@ -28,8 +28,8 @@ Untrusted input enters, from most to least exposed:
    binds to 127.0.0.1.
 
 Treated as trusted: YAML configuration and command line arguments, files named by the configuration (certificates, keys,
-PCAP output paths), environment variables, the RF hardware and its driver (UHD, ZMQ, DIFI), the DPDK and accelerator
-setup, and the local operator. A bug that requires control of these is not a vulnerability.
+PCAP output paths), environment variables, the RF hardware and its driver (UHD, ZMQ, DIFI, SoapySDR), the DPDK and
+accelerator setup, and the local operator. A bug that requires control of these is not a vulnerability.
 
 ## Components that matter most / least
 
@@ -51,8 +51,8 @@ Out of scope:
 - `tests/`, `tests/fuzz/` harness code itself, `apps/examples/`, `utils/`, `scripts/`, `docker/`, `docs/`;
 - `external/` (vendored third-party code): report it upstream unless OCUDU uses it incorrectly;
 - hardware-specific code that cannot be built here: `lib/hal` (DPDK, accelerators), `lib/cuda`, and the radio drivers in
-  `lib/radio` (UHD, Sidekiq). DTLS over SCTP (`lib/gateways/sctp_dtls*`) needs an OpenSSL built with SCTP support and is
-  not compiled in this image, but the code is still in scope for review;
+  `lib/radio` (UHD, Sidekiq, SoapySDR). DTLS over SCTP (`lib/gateways/sctp_dtls*`) needs an OpenSSL built with SCTP support
+  and is not compiled in this image, but the code is still in scope for review;
 - spec non-conformance with no security consequence;
 - denial of service through resource exhaustion that is bounded by configured limits (maximum UEs, bearers, queue sizes)
   and recovers on its own.

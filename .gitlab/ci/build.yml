@@ -307,6 +307,7 @@ variables:
     ENABLE_FFTW: "True"
     ENABLE_UHD: "True"
     ENABLE_ZEROMQ: "True"
+    ENABLE_SOAPYSDR: "True"
     ENABLE_DPDK: "True"
     DPDK_VERSION: "25.11.3_avx2"
     ENABLE_SCHEDTRACE: "True"
