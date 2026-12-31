@@ -422,17 +422,17 @@ static radio_configuration::radio create_radio_configuration()
     radio_configuration::stream rx_stream_config;
     for (unsigned port_id = 0; port_id != nof_ports; ++port_id) {
       // Create channel configuration and append it to the previous ones.
-      radio_configuration::channel tx_ch_config;
-      tx_ch_config.freq.center_frequency_Hz = dl_center_freq;
-      tx_ch_config.gain_dB                  = tx_gain;
+      radio_configuration::channel tx_ch_config = {};
+      tx_ch_config.freq.center_frequency_Hz     = dl_center_freq;
+      tx_ch_config.gain_dB                      = tx_gain;
       if (!tx_channel_args.empty()) {
         tx_ch_config.args = tx_channel_args[sector_id * nof_ports + port_id];
       }
       tx_stream_config.channels.emplace_back(tx_ch_config);
 
-      radio_configuration::channel rx_ch_config;
-      rx_ch_config.freq.center_frequency_Hz = rx_freq;
-      rx_ch_config.gain_dB                  = rx_gain;
+      radio_configuration::channel rx_ch_config = {};
+      rx_ch_config.freq.center_frequency_Hz     = rx_freq;
+      rx_ch_config.gain_dB                      = rx_gain;
       if (!rx_channel_args.empty()) {
         rx_ch_config.args = rx_channel_args[sector_id * nof_ports + port_id];
       }

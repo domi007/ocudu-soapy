@@ -335,9 +335,9 @@ int main(int argc, char** argv)
     radio_configuration::stream stream_config;
     for (unsigned channel_idx = 0; channel_idx != nof_channels_per_stream; ++channel_idx) {
       // Create channel configuration and append it to the previous ones.
-      radio_configuration::channel ch_config;
-      ch_config.freq.center_frequency_Hz = tx_freq;
-      ch_config.gain_dB                  = tx_gain;
+      radio_configuration::channel ch_config = {};
+      ch_config.freq.center_frequency_Hz     = tx_freq;
+      ch_config.gain_dB                      = tx_gain;
       if (!tx_channel_arguments.empty()) {
         ch_config.args = tx_channel_arguments[stream_idx * nof_channels_per_stream + channel_idx];
       }
@@ -361,9 +361,9 @@ int main(int argc, char** argv)
     // For each channel in the stream...
     radio_configuration::stream stream_config;
     for (unsigned channel_idx = 0; channel_idx != nof_channels_per_stream; ++channel_idx) {
-      radio_configuration::channel ch_config;
-      ch_config.freq.center_frequency_Hz = rx_freq;
-      ch_config.gain_dB                  = rx_gain;
+      radio_configuration::channel ch_config = {};
+      ch_config.freq.center_frequency_Hz     = rx_freq;
+      ch_config.gain_dB                      = rx_gain;
       if (!rx_channel_arguments.empty()) {
         ch_config.args = rx_channel_arguments[stream_idx * nof_channels_per_stream + channel_idx];
       }
