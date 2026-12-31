@@ -65,6 +65,7 @@ option(ENABLE_UHD             "Enable UHD"                                   ON)
 option(ENABLE_SIDEKIQ         "Enable Sidekiq"                               ON)
 option(ENABLE_ZEROMQ          "Enable ZeroMQ"                                ON)
 option(ENABLE_DIFI            "Enable DIFI radio backend"                    ON)
+option(ENABLE_SOAPYSDR        "Enable SoapySDR"                              ON)
 option(ENABLE_FFTW            "Enable FFTW"                                  ON)
 option(ENABLE_CUDA            "Enable NVIDIA CUDA acceleration"              OFF)
 option(ENABLE_MKL             "Enable Intel MKL"                             ON)
@@ -631,6 +632,22 @@ if (ENABLE_ZEROMQ)
 else (ENABLE_ZEROMQ)
     unset(ZEROMQ_FOUND CACHE)
 endif (ENABLE_ZEROMQ)
+
+# SoapySDR
+if (ENABLE_SOAPYSDR)
+    find_package(SoapySDR)
+    if (SoapySDR_FOUND)
+        sbom_add(
+            PACKAGE            "SoapySDR"
+            DOWNLOAD_LOCATION  "https://github.com/pothosware/SoapySDR"
+            SUPPLIER           "Pothosware"
+            LICENSE            "BSL-1.0"
+            VERSION            ${SoapySDR_VERSION}
+        )
+    endif (SoapySDR_FOUND)
+else (ENABLE_SOAPYSDR)
+    unset(SoapySDR_FOUND CACHE)
+endif (ENABLE_SOAPYSDR)
 
 if (ENABLE_LIBNUMA)
     find_package(NUMA)

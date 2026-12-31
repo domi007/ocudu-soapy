@@ -41,6 +41,12 @@ if (ENABLE_DIFI)
     list(APPEND OCUDU_RADIO_LIBRARIES ocudu_radio_difi)
 endif (ENABLE_DIFI)
 
+if (SoapySDR_FOUND AND ENABLE_SOAPYSDR)
+    add_subdirectory(soapy)
+    list(APPEND OCUDU_RADIO_DEFINITIONS -DENABLE_SOAPYSDR)
+    list(APPEND OCUDU_RADIO_LIBRARIES ocudu_radio_soapy)
+endif (SoapySDR_FOUND AND ENABLE_SOAPYSDR)
+
 
 add_definitions(${OCUDU_RADIO_DEFINITIONS})
 target_link_libraries(ocudu_radio ${OCUDU_RADIO_LIBRARIES} ocudulog dl)

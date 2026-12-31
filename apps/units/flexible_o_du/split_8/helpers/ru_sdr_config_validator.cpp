@@ -270,6 +270,16 @@ static bool validate_ru_sdr_appconfig(const ru_sdr_unit_config&                 
     return false;
   }
 
+  if (discontinuous_transmission && (config.device_driver == "soapy")) {
+    fmt::print("Discontinuous transmission modes cannot be used with SoapySDR.\n");
+    return false;
+  }
+
+  if ((config.device_driver == "soapy") && config.start_time.has_value()) {
+    fmt::print("The start time cannot be used with SoapySDR.\n");
+    return false;
+  }
+
   if ((config.device_driver == "difi") && !validate_difi_device_arguments(config.device_arguments, cell_config)) {
     return false;
   }

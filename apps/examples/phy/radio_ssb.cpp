@@ -127,6 +127,16 @@ static const auto profiles = to_array<configuration_profile>({
        rx_freq          = 3.5e9;
        tx_gain          = 80;
      }},
+    {"limesdr_mini_20MHz",
+     "Single channel LimeSDR Mini 20MHz bandwidth through SoapySDR.",
+     []() {
+       driver_name      = "soapy";
+       device_arguments = "driver=lime,tx_antenna=BAND1,rx_antenna=LNAH,stream_latency=0";
+       otw_format       = radio_configuration::over_the_wire_format::DEFAULT;
+       rx_freq          = 3489.42e6;
+       tx_gain          = 30.0;
+       rx_gain          = 30.0;
+     }},
     {"x300_50MHz_15kHz",
      "Single channel X3x0 USRP 50MHz bandwidth.",
      []() {

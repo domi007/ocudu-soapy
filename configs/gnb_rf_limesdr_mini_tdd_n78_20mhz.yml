@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: Copyright (C) 2026 OCUDU contributors
+# SPDX-License-Identifier: BSD-3-Clause-Open-MPI
+
+
+# This example configuration outlines how to configure the OCUDU gNB to create a single TDD cell
+# transmitting in band 78, with 20 MHz bandwidth and 30 kHz sub-carrier-spacing. A LimeSDR Mini is configured
+# as the RF frontend using split 8, through SoapySDR and the LimeSuite driver.
+
+# The arguments tx_antenna, rx_antenna, tx_bandwidth, rx_bandwidth (in Hz) and those with the prefix stream_ configure
+# the radio. SoapySDR receives the remaining ones. The LimeSDR Mini supports frequencies up to 3.5 GHz and sampling
+# rates up to 30.72 MHz. For the LimeSuiteNG driver, use driver=limesuiteng,tx_antenna=Band1,rx_antenna=LNAH instead.
+
+cu_cp:
+  amf:
+    addrs: 127.0.1.100
+    port: 38412
+    bind_addrs: 127.0.0.1
+    supported_tracking_areas:
+      - tac: 7
+        plmn_list:
+          - plmn: "00101"
+            tai_slice_support_list:
+              - sst: 1
+
+ru_sdr:
+  device_driver: soapy
+  device_args: driver=lime,tx_antenna=BAND1,rx_antenna=LNAH,stream_latency=0
+  srate: 23.04
+  tx_gain: 60
+  rx_gain: 40
+
+cell_cfg:
+  dl_arfcn: 632628
+  band: 78
+  channel_bandwidth_MHz: 20
+  common_scs: 30
+  plmn: "00101"
+  tac: 7
+  pci: 1
+
+# The LimeSDR clock may introduce some CFO: configure the channel estimator to compensate for it.
+# With good clocks (e.g., external ones), the default setup may provide better performance.
+expert_phy:
+  pusch_channel_estimator_td_strategy: average
+  pusch_channel_estimator_cfo_compensation: true
+
+log:
+  filename: /tmp/gnb.log
+  all_level: warning
+
+pcap:
+  mac_enable: false
+  mac_filename: /tmp/gnb_mac.pcap
+  ngap_enable: false
+  ngap_filename: /tmp/gnb_ngap.pcap

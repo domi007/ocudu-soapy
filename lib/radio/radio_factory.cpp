@@ -20,6 +20,10 @@
 #include "difi/radio_factory_difi_impl.h"
 #endif // ENABLE_DIFI
 
+#ifdef ENABLE_SOAPYSDR
+#include "soapy/radio_factory_soapy_impl.h"
+#endif // ENABLE_SOAPYSDR
+
 #include "plugin_radio_factory.h"
 #include "realtime_loopback/radio_factory_realtime_loopback_impl.h"
 
@@ -47,6 +51,9 @@ static const std::vector<radio_factory_entry> radio_factory_available_factories 
 #ifdef ENABLE_DIFI
     {"difi", []() { return std::make_unique<radio_factory_difi_impl>(); }},
 #endif // ENABLE_DIFI
+#ifdef ENABLE_SOAPYSDR
+    {"soapy", []() { return std::make_unique<radio_factory_soapy_impl>(); }},
+#endif // ENABLE_SOAPYSDR
     {"realtime_loopback", []() { return std::make_unique<radio_factory_realtime_loopback_impl>(); }}};
 
 void ocudu::print_available_radio_factories()

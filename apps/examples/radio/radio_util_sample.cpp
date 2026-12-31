@@ -147,6 +147,19 @@ static const auto benchmark_profiles = to_array<benchmark_configuration_profile>
        nof_tx_streams          = 2;
        nof_rx_streams          = 2;
      }},
+    {"limesdr_mini_20MHz",
+     "Single channel LimeSDR Mini 20MHz bandwidth through SoapySDR.",
+     []() {
+       driver_name      = "soapy";
+       device_arguments = "driver=lime,tx_antenna=BAND1,rx_antenna=LNAH,stream_latency=0";
+       sampling_rate_Hz = 23.04e6;
+       otw_format       = radio_configuration::over_the_wire_format::DEFAULT;
+       block_size       = sampling_rate_Hz / 15e3;
+       tx_freq          = 3.45e9;
+       tx_gain          = 30.0;
+       rx_freq          = 3.45e9;
+       rx_gain          = 30.0;
+     }},
     {"zmq_20MHz_loopback",
      "Single channel ZMQ.",
      []() {
