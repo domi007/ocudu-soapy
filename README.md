@@ -25,6 +25,8 @@ For general information, visit [ocudu.org](https://ocudu.org).
 Build instructions and user guides are provided in the
 [OCUDU User manual](https://docs.ocudu.org/user_manual/installation/). We also host an extensive selection of tutorials.
 
+To use a LimeSDR or another SoapySDR radio, see [Using SoapySDR radios](docs/soapysdr.md).
+
 ## Documentation
 
 Complete project documentation including developer guideline, configuration reference, tutorials, etc. is hosted in
